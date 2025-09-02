@@ -56,6 +56,7 @@ class _TextFieldWidgetState extends State<TextFieldWidget> {
         style: theme.bodyLarge!.copyWith(
           color: widget.textColor,
         ),
+        cursorColor: ColorPallete.yellowColor,
         decoration: InputDecoration(
           filled: true,
           fillColor: widget.color,
@@ -63,7 +64,9 @@ class _TextFieldWidgetState extends State<TextFieldWidget> {
           hintStyle: theme.bodyLarge!.copyWith(
             color: widget.textColor
           ),
+
           enabledBorder: OutlineInputBorder(
+
             borderRadius: BorderRadius.circular(16),
             borderSide: BorderSide(width: 1, color:widget.borderColor),
           ),
