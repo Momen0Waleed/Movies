@@ -6,6 +6,7 @@ abstract class ThemeManager {
     primaryColor: ColorPallete.whiteColor,
     scaffoldBackgroundColor: ColorPallete.backgroundBlackColor,
     appBarTheme: AppBarTheme(
+      centerTitle: true,
       backgroundColor: Colors.transparent,
       iconTheme: IconThemeData(color: ColorPallete.yellowColor),
       titleTextStyle: TextStyle(

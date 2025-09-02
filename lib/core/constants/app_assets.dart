@@ -22,5 +22,6 @@ abstract class AppAssets{
   static const String flagUS = "assets/icons/US Switch Icon.png";
   static const String flagEG = "assets/icons/EG Switch Icon.png";
 
+  static const String forgetPasswordImage = "assets/images/Forgot password image.png";
 
 }
