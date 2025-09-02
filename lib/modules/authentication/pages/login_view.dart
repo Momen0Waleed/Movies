@@ -123,7 +123,8 @@ class _LoginViewState extends State<LoginView> {
                             buttonAction: () {
                               if (_formKey.currentState!.validate()) {
                                 EasyLoading.show();
-                                Navigator.of(context).pushReplacementNamed(PageRoutesName.layout);
+                                /// TODO: make this push replacement
+                                Navigator.of(context).pushNamed(PageRoutesName.layout);
                               }
                             }
                         ),
@@ -210,8 +211,8 @@ class _LoginViewState extends State<LoginView> {
                             //       "createdAt": FieldValue.serverTimestamp(),
                             //     });
                             //   }
-
-                              Navigator.of(context).pushReplacementNamed(PageRoutesName.layout);
+                            /// TODO: make this push replacement
+                              Navigator.of(context).pushNamed(PageRoutesName.layout);
                             // }
                           },
                         ),
@@ -227,6 +228,7 @@ class _LoginViewState extends State<LoginView> {
                     setState(() {
                       isLanguageEN = value;
                     });
+                    // isLanguageEN = !isLanguageEN;
                     // provider.changeLanguage(isLanguageEN ? "en" : "ar");
                     // WidgetsBinding.instance.addPostFrameCallback((_) {
                     //   _formKey.currentState?.validate();

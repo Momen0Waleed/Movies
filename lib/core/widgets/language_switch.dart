@@ -12,16 +12,16 @@ class LanguageSwitch extends StatefulWidget {
 }
 
 class _LanguageSwitchState extends State<LanguageSwitch> {
+  bool isLanguageEN = true;
 
   @override
   Widget build(BuildContext context) {
-  bool isLanguageEN = true;
     return GestureDetector(
       onTap: () {
         setState(() {
           // isLanguageEN = provider.isEnglish();
           isLanguageEN = !isLanguageEN;
-          // widget.onLanguageChanged(isLanguageEN);
+          widget.onLanguageChanged(isLanguageEN);
           // widget.onLanguageChanged(!isLanguageEN);
         });
       },
