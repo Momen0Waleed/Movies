@@ -5,6 +5,7 @@ import 'package:movies_app/core/widgets/register_button_widget.dart';
 
 import '../../../core/widgets/text_field_widget.dart';
 
+
 class ForgetPasswordView extends StatefulWidget {
   const ForgetPasswordView({super.key});
 
@@ -73,6 +74,7 @@ class _ForgetPasswordViewState extends State<ForgetPasswordView> {
             ),
           ],
         ),
+
       ),
     );
   }
