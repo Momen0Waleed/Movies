@@ -25,5 +25,6 @@ abstract class AppAssets{
   static const String forgetPass = "assets/images/forget_password.png";
 
 
+  static const String forgetPasswordImage = "assets/images/Forgot password image.png";
 
 }
