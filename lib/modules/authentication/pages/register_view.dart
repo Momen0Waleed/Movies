@@ -1,12 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:movies_app/core/constants/app_assets.dart';
-import 'package:movies_app/modules/authentication/pages/widgets/register_button_widget.dart';
-import 'package:movies_app/modules/authentication/pages/widgets/text_field_widget.dart';
-
 import '../../../core/routes/page_routes_name.dart';
 import '../../../core/theme_manager/color_pallete.dart';
 import '../../../core/widgets/language_switch.dart';
+import '../../../core/widgets/register_button_widget.dart';
+import '../../../core/widgets/text_field_widget.dart';
 
 class RegisterView extends StatefulWidget {
   const RegisterView({super.key});
