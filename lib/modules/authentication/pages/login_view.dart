@@ -211,8 +211,9 @@ class _LoginViewState extends State<LoginView> {
                             //       "createdAt": FieldValue.serverTimestamp(),
                             //     });
                             //   }
+
                             /// TODO: make this push replacement
-                              Navigator.of(context).pushNamed(PageRoutesName.layout);
+                              Navigator.of(context).pushNamed(PageRoutesName.updateProfile);
                             // }
                           },
                         ),
