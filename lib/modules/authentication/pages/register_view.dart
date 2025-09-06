@@ -1,6 +1,8 @@
+import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:movies_app/core/constants/app_assets.dart';
+import 'package:movies_app/core/widgets/icon_card_widget.dart';
 import '../../../core/routes/page_routes_name.dart';
 import '../../../core/theme_manager/color_pallete.dart';
 import '../../../core/widgets/language_switch.dart';
@@ -23,6 +25,7 @@ class _RegisterViewState extends State<RegisterView> {
   @override
   Widget build(BuildContext context) {
     var theme = Theme.of(context).textTheme;
+    int index = 0;
 
     return Scaffold(
       appBar: AppBar(centerTitle: true, title: const Text("Register")),
@@ -33,74 +36,35 @@ class _RegisterViewState extends State<RegisterView> {
             key: _formKey,
             child: Column(
               children: [
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                  children: [
-                    Container(
-                      width: 80,
-                      height: 80,
-                      decoration: BoxDecoration(
-                        color: ColorPallete.darkGreyColor.withOpacity(0.1),
-                        shape: BoxShape.circle,
-                        boxShadow: [
-                          BoxShadow(
-                            color: Colors.black.withOpacity(0.1),
-                            blurRadius: 8,
-                            offset: const Offset(0, 4),
-                          )
-                        ],
-                      ),
-                      child: ClipOval(
-                        child: Image.asset(
-                          'assets/animations/gamer1.png',
-                          fit: BoxFit.cover,
-                        ),
-                      ),
-                    ),
-                    Container(
-                      width: 100,
+
+                CarouselSlider(
+                    items: [
+                      IconCardWidget(index: index),
+                      IconCardWidget(index: ++index),
+                      IconCardWidget(index: ++index),
+                      IconCardWidget(index: ++index),
+                      IconCardWidget(index: ++index),
+                      IconCardWidget(index: ++index),
+                      IconCardWidget(index: ++index),
+                      IconCardWidget(index: ++index),
+                      IconCardWidget(index: ++index),
+                    ],
+                    options: CarouselOptions(
                       height: 100,
-                      decoration: BoxDecoration(
-                        color: ColorPallete.darkGreyColor.withOpacity(0.1),
-                        shape: BoxShape.circle,
-                        boxShadow: [
-                          BoxShadow(
-                            color: Colors.black.withOpacity(0.1),
-                            blurRadius: 8,
-                            offset: const Offset(0, 4),
-                          )
-                        ],
-                      ),
-                      child: ClipOval(
-                        child: Image.asset(
-                          'assets/animations/gamer2.png',
-                          fit: BoxFit.cover,
-                        ),
-                      ),
+                      viewportFraction: 0.3,
+                      initialPage: 0,
+                      enableInfiniteScroll: true,
+                      reverse: false,
+                      autoPlay: false,
+                      // autoPlayAnimationDuration: Duration(milliseconds: 800),
+                      autoPlayCurve: Curves.fastOutSlowIn,
+                      enlargeCenterPage: true,
+                      enlargeFactor: 0.35,
+                      scrollDirection: Axis.horizontal,
                     ),
-                    Container(
-                      width: 80,
-                      height: 80,
-                      decoration: BoxDecoration(
-                        color: ColorPallete.darkGreyColor.withOpacity(0.1),
-                        shape: BoxShape.circle,
-                        boxShadow: [
-                          BoxShadow(
-                            color: Colors.black.withOpacity(0.1),
-                            blurRadius: 8,
-                            offset: const Offset(0, 4),
-                          )
-                        ],
-                      ),
-                      child: ClipOval(
-                        child: Image.asset(
-                          'assets/animations/gamer3.png',
-                          fit: BoxFit.cover,
-                        ),
-                      ),
-                    ),
-                  ],
                 ),
+
+
                 const SizedBox(height: 30),
                 TextFieldWidget(
                   color: ColorPallete.darkGreyColor,
@@ -259,6 +223,7 @@ class _RegisterViewState extends State<RegisterView> {
                     },
                   ),
                 ),
+                SizedBox(height: 20,)
               ],
             ),
           ),

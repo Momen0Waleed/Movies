@@ -133,7 +133,7 @@ class _LoginViewState extends State<LoginView> {
                           crossAxisAlignment: CrossAxisAlignment.center,
                           children: [
                             Text(
-                              "Don’t Have Account ?",
+                              "Don’t Have Account ? ",
                               style: theme.bodySmall!.copyWith(
                                 color:ColorPallete.whiteColor,
                                 fontWeight: FontWeight.w900

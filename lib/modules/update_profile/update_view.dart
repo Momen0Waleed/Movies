@@ -47,7 +47,7 @@ class _UpdateViewState extends State<UpdateView> {
                   radius: 88,
                   backgroundImage: selectedAvatar != null
                       ? AssetImage(selectedAvatar!)
-                      : AssetImage(AppAssets.gamer_1),
+                      : AssetImage(AppAssets.gamer[0]),
                 ),
               ),
             ),
