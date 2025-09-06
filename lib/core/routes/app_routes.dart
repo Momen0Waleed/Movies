@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:movies_app/core/routes/page_routes_name.dart';
 import 'package:movies_app/modules/home/layout_view.dart';
+import 'package:movies_app/modules/update_profile/update_view.dart';
 
 import '../../modules/authentication/pages/forget_password_view.dart';
 import '../../modules/authentication/pages/login_view.dart';
@@ -24,6 +25,8 @@ abstract class AppRoutes{
         return MaterialPageRoute(builder: (_)=> const ForgetPasswordView(), settings: settings);
       case PageRoutesName.layout:
         return MaterialPageRoute(builder: (_)=> const LayoutView(), settings: settings);
+      case PageRoutesName.updateProfile:
+        return MaterialPageRoute(builder: (_)=> const UpdateView(), settings: settings);
       default:
         return MaterialPageRoute(builder: (_)=> const SplashView(), settings: settings);
 

@@ -27,4 +27,15 @@ abstract class AppAssets{
 
   static const String forgetPasswordImage = "assets/images/Forgot password image.png";
 
+
+  static const String gamer_1 = 'assets/animations/gamer (1).png';
+  static const String gamer_2 = 'assets/animations/gamer (1) (1).png';
+  static const String gamer_3 = 'assets/animations/gamer (1) (2).png';
+  static const String gamer_4 = 'assets/animations/gamer (1) (3).png';
+  static const String gamer_5 = 'assets/animations/gamer (1) (4).png';
+  static const String gamer_6 = 'assets/animations/gamer (1) (5).png';
+  static const String gamer_7 = 'assets/animations/gamer (1) (6).png';
+  static const String gamer_8 = 'assets/animations/gamer (1) (7).png';
+  static const String gamer_9 = 'assets/animations/gamer (1) (8).png';
+
 }

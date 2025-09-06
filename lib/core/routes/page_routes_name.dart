@@ -5,5 +5,6 @@ abstract class PageRoutesName{
   static const String register="/register";
   static const String forgetPassword="/forget-password";
   static const String layout="/layout";
+  static const String updateProfile = "/update";
 
 }
