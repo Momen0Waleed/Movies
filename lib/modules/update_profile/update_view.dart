@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:movies_app/core/constants/app_assets.dart';
 import 'package:movies_app/core/theme_manager/color_pallete.dart';
+import 'package:movies_app/core/widgets/text_field_widget.dart';
 import 'package:movies_app/modules/update_profile/pick_avatar.dart';
 
 class UpdateView extends StatefulWidget {
@@ -20,9 +21,7 @@ class _UpdateViewState extends State<UpdateView> {
         forceMaterialTransparency: true,
         backgroundColor: Colors.transparent,
         centerTitle: true,
-        title: Text(
-          "Pick Avatar",
-        ),
+        title: Text("Pick Avatar"),
         leading: IconButton(
           onPressed: () {
             Navigator.pop(context);
@@ -36,9 +35,9 @@ class _UpdateViewState extends State<UpdateView> {
           children: [
             Center(
               child: GestureDetector(
-                onTap: ()async{
+                onTap: () async {
                   final result = await showAvatarBottomSheet(context);
-                  if(result != null){
+                  if (result != null) {
                     setState(() {
                       selectedAvatar = result;
                     });
@@ -53,54 +52,35 @@ class _UpdateViewState extends State<UpdateView> {
               ),
             ),
             SizedBox(height: 28),
-            TextFormField(
-              style: TextStyle(
-                color: Colors.white,
-                fontSize: 18,
-                //fontWeight: FontWeight.bold,
-              ),
-              decoration: InputDecoration(
-                hintText: "Name",
-                hintStyle: TextStyle(color: Colors.white),
-                prefixIcon: Icon(Icons.person, color: Colors.white),
-                enabledBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(16),
-                  borderSide: BorderSide(color: Colors.white24, width: 1.5),
-                ),
-                focusedBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(16),
-                  borderSide: BorderSide(color: Colors.white24, width: 2),
-                ),
-                errorBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(16),
-                  borderSide: BorderSide(color: Colors.white24, width: 2),
-                ),
-              ),
+
+            TextFieldWidget(
+              color: Colors.transparent,
+              title: "Name",
+              prefixIcon: Icon(Icons.person, color: Colors.white,),
+              textColor: Colors.white,
+              borderColor:  Colors.white24,
+              controller: TextEditingController(),
+              validator: (value) {
+                if (value == null || value.isEmpty) {
+                  return "Please enter your name";
+                }
+                return null;
+              },
             ),
             SizedBox(height: 18),
-            TextFormField(
-              style: TextStyle(
-                color: Colors.white,
-                fontSize: 18,
-                //fontWeight: FontWeight.bold,
-              ),
-              decoration: InputDecoration(
-                hintText: "Phone Number",
-                hintStyle: TextStyle(color: Colors.white),
-                prefixIcon: Icon(Icons.phone, color: Colors.white),
-                enabledBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(16),
-                  borderSide: BorderSide(color: Colors.white24, width: 1.5),
-                ),
-                focusedBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(16),
-                  borderSide: BorderSide(color: Colors.white24, width: 2),
-                ),
-                errorBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(16),
-                  borderSide: BorderSide(color: Colors.white24, width: 2),
-                ),
-              ),
+            TextFieldWidget(
+              color: Colors.transparent,
+              title: "Phone Number",
+              prefixIcon: Icon(Icons.phone, color: Colors.white,),
+              textColor: Colors.white,
+              borderColor:  Colors.white24,
+              controller: TextEditingController(),
+              validator: (value) {
+                if (value == null || value.isEmpty) {
+                  return "Please enter your phone number";
+                }
+                return null;
+              },
             ),
             SizedBox(height: 14),
             Align(
