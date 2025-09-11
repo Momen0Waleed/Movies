@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:movies_app/core/constants/app_assets.dart';
 import 'package:movies_app/core/theme_manager/color_pallete.dart';
 
 abstract class ThemeManager {
@@ -47,5 +48,16 @@ abstract class ThemeManager {
         fontFamily: "Roboto",
       ),
     ),
+    bottomNavigationBarTheme: BottomNavigationBarThemeData(
+      backgroundColor: ColorPallete.darkGreyColor,
+      type: BottomNavigationBarType.fixed,
+      selectedIconTheme:IconThemeData(
+          size: 30,
+      ),
+      unselectedIconTheme: IconThemeData(
+        size: 30,
+
+      )
+    )
   );
 }

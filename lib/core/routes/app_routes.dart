@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:movies_app/core/routes/page_routes_name.dart';
-import 'package:movies_app/modules/home/layout_view.dart';
+import 'package:movies_app/modules/home/view/layout_view.dart';
 import 'package:movies_app/modules/update_profile/update_view.dart';
 
 import '../../modules/authentication/pages/forget_password_view.dart';

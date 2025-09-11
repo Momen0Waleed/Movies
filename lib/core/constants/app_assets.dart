@@ -21,8 +21,16 @@ abstract class AppAssets{
 
   static const String flagUS = "assets/icons/US Switch Icon.png";
   static const String flagEG = "assets/icons/EG Switch Icon.png";
+  static const String starIcn = "assets/icons/starIcn.png";
   static const String identificationICn = "assets/icons/identification_icon.png";
   static const String forgetPass = "assets/images/forget_password.png";
+  static const String homeIcn = "assets/icons/homeIcn.png";
+  static const String browseIcn = "assets/icons/browseIcn.png";
+  static const String searchIcn = "assets/icons/searchIcn.png";
+  static const String profileIcn = "assets/icons/profileIcn.png";
+  static const String homeAvailableNowImg = "assets/images/homeAvailableNow.png";
+  static const String homeWatchNowImg = "assets/images/homeWatchNow.png";
+  static const String homebackgroundImg = "assets/images/homeLayerEffect.png";
 
 
   static const String forgetPasswordImage = "assets/images/Forgot password image.png";
