@@ -18,8 +18,7 @@ class AuthRepoImp implements AuthRepo {
     try {
       final response = await _authInterfaceDataSource.signIn(data);
 
-      if (response.statusCode == 200 &&
-          response.data["message"] == ResponseStatus.success) {
+      if (response.statusCode == 200 ) {
         /// TODO: Save token on shared preferences
         return const Right(true);
       } else {
@@ -41,8 +40,7 @@ class AuthRepoImp implements AuthRepo {
     try {
       final response = await _authInterfaceDataSource.signUp(data);
 
-      if (response.statusCode == 201 &&
-          response.data["message"] == ResponseStatus.success) {
+      if (response.statusCode == 201) {
         return const Right(true);
       } else {
         return Left(ServerFailure(

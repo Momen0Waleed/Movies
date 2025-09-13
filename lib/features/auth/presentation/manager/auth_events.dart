@@ -6,5 +6,10 @@ class SignInEvent extends AuthEvents {
   final SignInRequest data;
 
   SignInEvent(this.data);
+}
 
+class SignUpEvent extends AuthEvents {
+  final SignUpRequest data;
+
+  SignUpEvent(this.data);
 }
