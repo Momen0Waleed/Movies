@@ -3,7 +3,8 @@ import 'package:movies_app/core/constants/app_assets.dart';
 import 'package:movies_app/core/theme_manager/color_pallete.dart';
 import 'package:movies_app/core/widgets/register_button_widget.dart';
 
-import '../../../core/widgets/text_field_widget.dart';
+import '../../../../core/widgets/text_field_widget.dart';
+
 
 
 class ForgetPasswordView extends StatefulWidget {

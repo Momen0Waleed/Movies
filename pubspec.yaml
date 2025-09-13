@@ -40,6 +40,14 @@ dependencies:
   lottie: ^2.7.0
   carousel_slider: ^5.1.1
 
+  auto_size_text:
+  flutter_svg:
+  flutter_native_splash:
+  smooth_page_indicator:
+  dartz: ^0.10.1
+  dio: ^5.9.0
+  bloc: ^9.0.0
+  flutter_bloc: ^9.1.1
 
 
 dev_dependencies:

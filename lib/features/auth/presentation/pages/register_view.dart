@@ -2,12 +2,13 @@ import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:movies_app/core/constants/app_assets.dart';
+import 'package:movies_app/core/routes/page_routes_name.dart';
+import 'package:movies_app/core/theme_manager/color_pallete.dart';
 import 'package:movies_app/core/widgets/icon_card_widget.dart';
-import '../../../core/routes/page_routes_name.dart';
-import '../../../core/theme_manager/color_pallete.dart';
-import '../../../core/widgets/language_switch.dart';
-import '../../../core/widgets/register_button_widget.dart';
-import '../../../core/widgets/text_field_widget.dart';
+import 'package:movies_app/core/widgets/language_switch.dart';
+import 'package:movies_app/core/widgets/register_button_widget.dart';
+import 'package:movies_app/core/widgets/text_field_widget.dart';
+import 'package:movies_app/core/widgets/validators.dart';
 
 class RegisterView extends StatefulWidget {
   const RegisterView({super.key});
@@ -74,12 +75,7 @@ class _RegisterViewState extends State<RegisterView> {
                     AssetImage(AppAssets.identificationICn),
                     color: ColorPallete.whiteColor,
                   ),
-                  validator: (String? value) {
-                    if (value == null || value.isEmpty) {
-                      return "Name is required";
-                    }
-                    return null;
-                  },
+                  validator: AppValidators.validateFullName,
                 ),
                 const SizedBox(height: 24),
                 TextFieldWidget(
@@ -90,15 +86,7 @@ class _RegisterViewState extends State<RegisterView> {
                     Icons.mail_rounded,
                     color: ColorPallete.whiteColor,
                   ),
-                  validator: (String? value) {
-                    if (value == null || value.isEmpty) {
-                      return "Email is required";
-                    }
-                    if (!value.contains('@')) {
-                      return 'Please enter a valid email';
-                    }
-                    return null;
-                  },
+                  validator: AppValidators.validateEmail,
                 ),
                 const SizedBox(height: 24),
                 TextFieldWidget(
@@ -111,15 +99,7 @@ class _RegisterViewState extends State<RegisterView> {
                     color: ColorPallete.whiteColor,
                   ),
                   controller: passwordController,
-                  validator: (String? value) {
-                    if (value == null || value.isEmpty) {
-                      return "Password is required";
-                    }
-                    if (value.length < 6) {
-                      return 'Password must be at least 6 characters';
-                    }
-                    return null;
-                  },
+                  validator: AppValidators.validatePassword,
                 ),
                 const SizedBox(height: 24),
                 TextFieldWidget(
@@ -151,12 +131,7 @@ class _RegisterViewState extends State<RegisterView> {
                     Icons.phone,
                     color: ColorPallete.whiteColor,
                   ),
-                  validator: (String? value) {
-                    if (value == null || value.isEmpty) {
-                      return "Phone is required";
-                    }
-                    return null;
-                  },
+                  validator:AppValidators.validatePhoneNumber,
                 ),
                 const SizedBox(height: 24),
                 RegisterButtonWidget(
