@@ -24,6 +24,12 @@ class RemoteAuthDataSource implements AuthInterfaceDataSource {
 
   @override
   Future<Response> signUp(SignUpRequest data) async {
+    // --- ADD THIS BLOCK ---
+    print("--- 🚀 Sending Sign-Up Request ---");
+    print("Endpoint: ${EndPoints.signUp}");
+    print("Data: ${data.toJson()}");
+    // --- END OF BLOCK ---
+
     return await _dio.post(
       EndPoints.signUp,
       data: data.toJson(),
