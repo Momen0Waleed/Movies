@@ -10,6 +10,7 @@ class TextFieldWidget extends StatefulWidget {
     this.prefixIcon,
     this.isPassword = false,
     this.maxlines = 1,
+    this.errorMaxlines = 1,
     this.minlines,
     this.color =  ColorPallete.darkGreyColor,
     this.textColor =  ColorPallete.whiteColor,
@@ -22,6 +23,7 @@ class TextFieldWidget extends StatefulWidget {
   final Widget? prefixIcon;
   final bool isPassword;
   final int? maxlines;
+  final int? errorMaxlines;
   final int? minlines;
   final Color color;
   final Color textColor;
@@ -64,7 +66,7 @@ class _TextFieldWidgetState extends State<TextFieldWidget> {
           hintStyle: theme.bodyLarge!.copyWith(
             color: widget.textColor
           ),
-
+          errorMaxLines: widget.errorMaxlines,
           enabledBorder: OutlineInputBorder(
 
             borderRadius: BorderRadius.circular(16),

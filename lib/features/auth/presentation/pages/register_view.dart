@@ -13,6 +13,8 @@ import 'package:movies_app/core/widgets/validators.dart';
 import 'package:movies_app/features/auth/domain/entities/sign_up_request.dart';
 import 'package:movies_app/features/auth/presentation/manager/auth_bloc.dart';
 
+import '../../../../core/services/snackbar_service.dart';
+
 class RegisterView extends StatefulWidget {
   const RegisterView({super.key});
 
@@ -42,12 +44,11 @@ class _RegisterViewState extends State<RegisterView> {
             EasyLoading.show(status: 'Creating account...');
           } else if (state is AuthSuccess) {
             EasyLoading.dismiss();
-            Navigator.of(context).pushReplacementNamed(PageRoutesName.layout);
+            SnackbarService.showSuccessNotification("Account created successfully!");
+            Navigator.of(context).pushReplacementNamed(PageRoutesName.login);
           } else if (state is AuthError) {
             EasyLoading.dismiss();
-            ScaffoldMessenger.of(
-              context,
-            ).showSnackBar(SnackBar(content: Text(state.errorMessage)));
+            SnackbarService.showErrorNotification(state.errorMessage);
           }
         },
         builder: (context, state) {
@@ -62,7 +63,7 @@ class _RegisterViewState extends State<RegisterView> {
                       items: List.generate(
                         AppAssets
                             .gamer
-                            .length, // Automatically gets the count of images (9)
+                            .length,
                         (i) => IconCardWidget(index: i),
                       ),
                       options: CarouselOptions(
@@ -77,7 +78,6 @@ class _RegisterViewState extends State<RegisterView> {
                         enableInfiniteScroll: true,
                         reverse: false,
                         autoPlay: false,
-                        // autoPlayAnimationDuration: Duration(milliseconds: 800),
                         autoPlayCurve: Curves.fastOutSlowIn,
                         enlargeCenterPage: true,
                         enlargeFactor: 0.35,
@@ -108,6 +108,8 @@ class _RegisterViewState extends State<RegisterView> {
                       ),
                       controller: mailController,
                       validator: AppValidators.validateEmail,
+                      errorMaxlines: 2,
+
                     ),
                     const SizedBox(height: 24),
                     TextFieldWidget(
@@ -119,6 +121,7 @@ class _RegisterViewState extends State<RegisterView> {
                         Icons.lock_rounded,
                         color: ColorPallete.whiteColor,
                       ),
+                      errorMaxlines: 5,
                       controller: passwordController,
                       validator: AppValidators.validatePassword,
                     ),
@@ -133,15 +136,14 @@ class _RegisterViewState extends State<RegisterView> {
                         color: ColorPallete.whiteColor,
                       ),
                       controller: confirmPasswordController,
-                      validator: (String? value) {
-                        if (value == null || value.isEmpty) {
-                          return "Please confirm your password";
-                        }
-                        if (value != passwordController.text) {
-                          return "Passwords do not match";
-                        }
-                        return null;
+                      validator: (value) {
+                        // This calls your central validator and passes BOTH passwords for comparison.
+                        return AppValidators.validateConfirmPassword(
+                          value,
+                          passwordController.text,
+                        );
                       },
+                      errorMaxlines: 2,
                     ),
                     const SizedBox(height: 24),
                     TextFieldWidget(
@@ -154,6 +156,7 @@ class _RegisterViewState extends State<RegisterView> {
                       ),
                       validator: AppValidators.validatePhoneNumber,
                       controller: phoneController,
+                      errorMaxlines: 2,
                     ),
                     const SizedBox(height: 24),
                     RegisterButtonWidget(
