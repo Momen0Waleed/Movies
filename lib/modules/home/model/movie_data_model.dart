@@ -1,22 +1,26 @@
 class MovieShallowDataModel {
   final int id;
-  final String url;
   final String title;
-  final int year;
-  final double rating;
-  final int runTime;
+  final String rating;
   final List<String> genres;
   final String coverImage;
 
   MovieShallowDataModel({
     required this.id,
-    required this.url,
     required this.title,
-    required this.year,
     required this.rating,
-    required this.runTime,
     required this.genres,
     required this.coverImage,
   });
-  
+
+
+  factory MovieShallowDataModel.fromMap(Map<String, dynamic> map) {
+    return MovieShallowDataModel(
+      id: map['id'] as int,
+      title: map['title'] as String,
+      rating: map['rating'].toString(),
+      genres: (map['genres'] as List<dynamic>).map((e) => e.toString()).toList(),
+      coverImage: map['large_cover_image'] as String,
+    );
+  }
 }

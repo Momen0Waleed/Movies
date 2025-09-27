@@ -1,3 +1,4 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:movies_app/core/constants/app_assets.dart';
 import 'package:movies_app/core/theme_manager/color_pallete.dart';
@@ -12,7 +13,7 @@ class MovieCard extends StatelessWidget {
   });
 
   final String movieImg;
-  final double movieRating;
+  final String movieRating;
   final double width;
   final double height;
 
@@ -23,11 +24,24 @@ class MovieCard extends StatelessWidget {
       children: [
         ClipRRect(
           borderRadius: BorderRadiusGeometry.circular(16),
-          child: Image.asset(
-            movieImg,
-            fit: BoxFit.cover,
-            width: width,
-            height: height,
+          // child: Image.network(
+          //   movieImg,
+          //   fit: BoxFit.cover,
+          //   width: width,
+          //   height: height,
+          // ),
+          child: CachedNetworkImage(
+            imageUrl: movieImg,
+            imageBuilder: (context, imageProvider) => Container(
+              height: height,
+              width: width,
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(16),
+                image: DecorationImage(image: imageProvider, fit: BoxFit.cover),
+              ),
+            ),
+            placeholder: (context, url) => CircularProgressIndicator(),
+            errorWidget: (context, url, error) => Icon(Icons.error, color: ColorPallete.whiteColor,size: 40,),
           ),
         ),
         Align(
@@ -42,7 +56,7 @@ class MovieCard extends StatelessWidget {
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Text(movieRating.toString(), style: theme.textTheme.titleLarge),
+                Text(movieRating, style: theme.textTheme.titleLarge),
                 SizedBox(width: 8,),
                 ImageIcon(AssetImage(AppAssets.starIcn), size: 20, color: ColorPallete.yellowColor,),
               ],

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:movies_app/core/routes/app_routes.dart';
 import 'package:movies_app/core/routes/page_routes_name.dart';
 import 'package:movies_app/core/services/local_storage_services.dart';
@@ -19,6 +20,7 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       initialRoute: PageRoutesName.initial,
+      builder: EasyLoading.init(),
       onGenerateRoute: AppRoutes.onGenerateRoutes,
       theme: ThemeManager.mainDarkTheme,
     );
