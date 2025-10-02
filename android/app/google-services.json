@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "238624574149",
+    "project_id": "movies-app-teamwork",
+    "storage_bucket": "movies-app-teamwork.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:238624574149:android:d1922544d6ff16990cfeac",
+        "android_client_info": {
+          "package_name": "com.example.movies_app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDXza-wK-aIOAI3VIAd80KkGI0OlLgs3jw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
