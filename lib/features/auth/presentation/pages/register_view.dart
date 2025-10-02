@@ -42,9 +42,11 @@ class _RegisterViewState extends State<RegisterView> {
         listener: (context, state) {
           if (state is AuthLoading) {
             EasyLoading.show(status: 'Creating account...');
-          } else if (state is AuthSuccess) {
+          } else if (state is SignUpSuccess) {
             EasyLoading.dismiss();
-            SnackbarService.showSuccessNotification("Account created successfully!");
+            SnackbarService.showSuccessNotification(
+              "Account created successfully!",
+            );
             Navigator.of(context).pushReplacementNamed(PageRoutesName.login);
           } else if (state is AuthError) {
             EasyLoading.dismiss();
@@ -61,9 +63,7 @@ class _RegisterViewState extends State<RegisterView> {
                   children: [
                     CarouselSlider(
                       items: List.generate(
-                        AppAssets
-                            .gamer
-                            .length,
+                        AppAssets.gamer.length,
                         (i) => IconCardWidget(index: i),
                       ),
                       options: CarouselOptions(
@@ -109,7 +109,6 @@ class _RegisterViewState extends State<RegisterView> {
                       controller: mailController,
                       validator: AppValidators.validateEmail,
                       errorMaxlines: 2,
-
                     ),
                     const SizedBox(height: 24),
                     TextFieldWidget(

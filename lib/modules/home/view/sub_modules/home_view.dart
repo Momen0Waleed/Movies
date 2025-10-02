@@ -43,7 +43,7 @@ class _HomeViewState extends State<HomeView> {
       final cubit = context.read<HomeCubit>();
       // final randomGenreList=cubit.getRandomGenre(3);
       if (state is MovieLoadingState){
-        EasyLoading.show(status: "Loading Movies");
+          EasyLoading.show(status: "Loading Movies");
         return Center();
           // Center(child: Text("Loading Movies", style: theme.textTheme.titleLarge,));
       }

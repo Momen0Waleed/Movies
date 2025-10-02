@@ -8,6 +8,8 @@ class AuthLoading extends AuthStates {}
 
 class AuthSuccess extends AuthStates {}
 
+class SignUpSuccess extends AuthStates {}
+
 class AuthError extends AuthStates {
   final String errorMessage;
 

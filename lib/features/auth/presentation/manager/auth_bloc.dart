@@ -38,7 +38,6 @@ class AuthBloc extends Bloc<AuthEvents, AuthStates> {
     );
   }
 
-  // New method to handle the sign-up logic
   FutureOr<void> _signUp(SignUpEvent event, Emitter<AuthStates> emit) async {
     emit(AuthLoading());
     final result = await signUpUseCase(event.data);
@@ -50,8 +49,8 @@ class AuthBloc extends Bloc<AuthEvents, AuthStates> {
             errorMessage: serverError.message ?? "Something went wrong"));
       },
           (data) {
-        emit(AuthSuccess());
-      },
+        emit(SignUpSuccess());
+        },
     );
   }
 }
