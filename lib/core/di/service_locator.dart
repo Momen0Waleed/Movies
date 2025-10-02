@@ -4,6 +4,7 @@ import 'package:movies_app/features/auth/data/data_sources/auth_data_source.dart
 import 'package:movies_app/features/auth/data/repositories_imp/auth_repo_imp.dart';
 import 'package:movies_app/features/auth/domain/repositories/auth_repo.dart';
 import 'package:movies_app/features/auth/domain/use_cases/sign_in_use_case.dart';
+import 'package:movies_app/features/auth/domain/use_cases/sign_in_with_google_use_case.dart';
 import 'package:movies_app/features/auth/domain/use_cases/sign_up_use_case.dart';
 import 'package:movies_app/features/auth/presentation/manager/auth_bloc.dart';
 
@@ -33,10 +34,14 @@ void setupServiceLocator() {
   getIt.registerLazySingleton<SignUpUseCase>(
           () => SignUpUseCase(getIt<AuthRepo>()));
 
+  getIt.registerLazySingleton<SignInWithGoogleUseCase>(
+          () => SignInWithGoogleUseCase(getIt<AuthRepo>()));
+
   // BLoCs
   // Register AuthBloc as a factory, so a new instance is created every time it's requested.
   getIt.registerFactory<AuthBloc>(() => AuthBloc(
     signInUseCase: getIt<SignInUseCase>(),
     signUpUseCase: getIt<SignUpUseCase>(),
+    signInWithGoogleUseCase: getIt<SignInWithGoogleUseCase>(),
   ));
 }

@@ -13,3 +13,5 @@ class SignUpEvent extends AuthEvents {
 
   SignUpEvent(this.data);
 }
+
+class SignInWithGoogleEvent extends AuthEvents {}
