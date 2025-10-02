@@ -47,5 +47,15 @@ abstract class ThemeManager {
         fontFamily: "Roboto",
       ),
     ),
+    bottomNavigationBarTheme: BottomNavigationBarThemeData(
+      backgroundColor: ColorPallete.darkGreyColor,
+      type: BottomNavigationBarType.fixed,
+      selectedIconTheme:IconThemeData(
+          size: 30,
+      ),
+      unselectedIconTheme: IconThemeData(
+        size: 30,
+      )
+    )
   );
 }

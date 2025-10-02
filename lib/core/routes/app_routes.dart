@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:movies_app/core/routes/page_routes_name.dart';
+import 'package:movies_app/modules/home/view/layout_view.dart';
 import 'package:movies_app/features/auth/presentation/pages/forget_password_view.dart';
 import 'package:movies_app/features/auth/presentation/pages/login_view.dart';
 import 'package:movies_app/features/auth/presentation/pages/register_view.dart';
-import 'package:movies_app/modules/home/layout_view.dart';
+
 import 'package:movies_app/modules/update_profile/update_view.dart';
 
 import '../../modules/on_boarding/view/on_boarding_view.dart';
