@@ -20,6 +20,10 @@ class GenerSectionBar extends StatelessWidget {
     List<MovieShallowDataModel> genreMoviesList = moviesList
         .where((e) => e.genres.contains(genre))
         .toList();
+
+    if (genreMoviesList.isEmpty) {
+      return const SizedBox.shrink();
+    }
     return Container(
       width: double.infinity,
       margin: EdgeInsets.symmetric(horizontal: 10),
@@ -32,17 +36,22 @@ class GenerSectionBar extends StatelessWidget {
               Spacer(),
               Bounceable(
                 onTap: () {},
-                child: Text(
-                  "See More",
-                  style: theme.textTheme.titleLarge!.copyWith(
-                    color: ColorPallete.yellowColor,
-                  ),
+                child: Row(
+                  spacing: 5,
+                  children: [
+                    Text(
+                      "See More",
+                      style: theme.textTheme.titleLarge!.copyWith(
+                        color: ColorPallete.yellowColor,
+                      ),
+                    ),
+                    Icon(
+                      Icons.arrow_forward_sharp,
+                      size: 20,
+                      color: ColorPallete.yellowColor,
+                    ),
+                  ],
                 ),
-              ),
-              Icon(
-                Icons.arrow_forward_sharp,
-                size: 20,
-                color: ColorPallete.yellowColor,
               ),
             ],
           ),
@@ -62,7 +71,9 @@ class GenerSectionBar extends StatelessWidget {
               separatorBuilder: (_, _) {
                 return SizedBox(width: 16);
               },
-              itemCount: genreMoviesList.length>5?5:genreMoviesList.length,
+              itemCount: genreMoviesList.length > 5
+                  ? 5
+                  : genreMoviesList.length,
             ),
           ),
         ],

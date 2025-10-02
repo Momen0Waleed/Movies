@@ -15,6 +15,7 @@ class HomeView extends StatefulWidget {
 }
 
 class _HomeViewState extends State<HomeView> {
+  late final List<String> randomGenreList;
   @override
   void initState() {
     super.initState();
@@ -22,6 +23,7 @@ class _HomeViewState extends State<HomeView> {
     if (cubit.moviesList.isEmpty) {
       cubit.getMovieDataList(limit: 50);
     }
+    randomGenreList = cubit.getRandomGenre(3);
   }
 
   @override
@@ -39,12 +41,14 @@ class _HomeViewState extends State<HomeView> {
   child: BlocBuilder<HomeCubit, HomeState>(
     builder: (context, state) {
       final cubit = context.read<HomeCubit>();
-      final randomGenreList=cubit.getRandomGenre(3);
+      // final randomGenreList=cubit.getRandomGenre(3);
       if (state is MovieLoadingState){
-        return Text("Loading Movies", style: theme.textTheme.titleLarge,);
+        EasyLoading.show(status: "Loading Movies");
+        return Center();
+          // Center(child: Text("Loading Movies", style: theme.textTheme.titleLarge,));
       }
       else if(state is MovieErrorState) {
-        return Text(state.message, style: theme.textTheme.titleLarge,);
+        return Center(child: Text(state.message, style: theme.textTheme.titleLarge,));
       }
       else {
         if (cubit.moviesList.isEmpty) {

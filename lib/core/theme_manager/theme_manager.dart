@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:movies_app/core/constants/app_assets.dart';
 import 'package:movies_app/core/theme_manager/color_pallete.dart';
 
 abstract class ThemeManager {
@@ -56,7 +55,6 @@ abstract class ThemeManager {
       ),
       unselectedIconTheme: IconThemeData(
         size: 30,
-
       )
     )
   );

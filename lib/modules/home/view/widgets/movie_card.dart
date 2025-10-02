@@ -23,7 +23,7 @@ class MovieCard extends StatelessWidget {
     return Stack(
       children: [
         ClipRRect(
-          borderRadius: BorderRadiusGeometry.circular(16),
+          borderRadius: BorderRadius.circular(16),
           // child: Image.network(
           //   movieImg,
           //   fit: BoxFit.cover,
@@ -40,25 +40,38 @@ class MovieCard extends StatelessWidget {
                 image: DecorationImage(image: imageProvider, fit: BoxFit.cover),
               ),
             ),
-            placeholder: (context, url) => CircularProgressIndicator(),
-            errorWidget: (context, url, error) => Icon(Icons.error, color: ColorPallete.whiteColor,size: 40,),
+            placeholder: (context, url) => SizedBox(
+              height: height,
+              width: width,
+              child: Center(
+                child: CircularProgressIndicator(
+                  color: ColorPallete.yellowColor,
+                ),
+              ),
+            ),
+            errorWidget: (context, url, error) =>
+                Icon(Icons.error, color: ColorPallete.whiteColor, size: 40),
           ),
         ),
         Align(
-          alignment: AlignmentGeometry.topLeft,
+          alignment: Alignment.topLeft,
           child: Container(
-            margin: EdgeInsets.symmetric(horizontal: 9,vertical: 11),
+            margin: EdgeInsets.symmetric(horizontal: 9, vertical: 11),
             padding: EdgeInsets.symmetric(horizontal: 6, vertical: 3),
             decoration: BoxDecoration(
               color: Color(0x371312B5),
-              borderRadius: BorderRadiusGeometry.circular(16)
+              borderRadius: BorderRadiusGeometry.circular(16),
             ),
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
                 Text(movieRating, style: theme.textTheme.titleLarge),
-                SizedBox(width: 8,),
-                ImageIcon(AssetImage(AppAssets.starIcn), size: 20, color: ColorPallete.yellowColor,),
+                SizedBox(width: 8),
+                ImageIcon(
+                  AssetImage(AppAssets.starIcn),
+                  size: 20,
+                  color: ColorPallete.yellowColor,
+                ),
               ],
             ),
           ),

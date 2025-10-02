@@ -11,67 +11,67 @@ class LayoutView extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocProvider(
       create: (context) => HomeCubit(),
-      child: BlocBuilder< HomeCubit,HomeState>(
+      child: BlocBuilder<HomeCubit, HomeState>(
         builder: (context, state) {
-          final cubit=context.read<HomeCubit>();
+          final cubit = context.read<HomeCubit>();
           return Scaffold(
             extendBody: true,
             body: cubit.screens[cubit.currentScreenIndex],
             bottomNavigationBar: Container(
               margin: EdgeInsets.all(8),
               child: ClipRRect(
-                borderRadius: BorderRadiusGeometry.circular(16),
+                borderRadius: BorderRadius.circular(16),
                 child: BottomNavigationBar(
                   showSelectedLabels: false,
                   showUnselectedLabels: false,
                   currentIndex: cubit.currentScreenIndex,
-                  onTap: (index){
+                  onTap: (index) {
                     cubit.changeScreen(index);
                   },
                   items: [
                     BottomNavigationBarItem(
-                        icon: ImageIcon(
-                          AssetImage(AppAssets.homeIcn),
-                          color: ColorPallete.whiteColor,
-                        ),
-                        activeIcon: ImageIcon(
-                          AssetImage(AppAssets.homeIcn),
-                          color: ColorPallete.yellowColor,
-                        ),
-                        label: "Home"
+                      icon: ImageIcon(
+                        AssetImage(AppAssets.homeIcn),
+                        color: ColorPallete.whiteColor,
+                      ),
+                      activeIcon: ImageIcon(
+                        AssetImage(AppAssets.homeIcn),
+                        color: ColorPallete.yellowColor,
+                      ),
+                      label: "Home",
                     ),
                     BottomNavigationBarItem(
-                        icon: ImageIcon(
-                          AssetImage(AppAssets.searchIcn),
-                          color: ColorPallete.whiteColor,
-                        ),
-                        activeIcon: ImageIcon(
-                          AssetImage(AppAssets.searchIcn),
-                          color: ColorPallete.yellowColor,
-                        ),
-                        label: "Home"
+                      icon: ImageIcon(
+                        AssetImage(AppAssets.searchIcn),
+                        color: ColorPallete.whiteColor,
+                      ),
+                      activeIcon: ImageIcon(
+                        AssetImage(AppAssets.searchIcn),
+                        color: ColorPallete.yellowColor,
+                      ),
+                      label: "Home",
                     ),
                     BottomNavigationBarItem(
-                        icon: ImageIcon(
-                          AssetImage(AppAssets.browseIcn),
-                          color: ColorPallete.whiteColor,
-                        ),
-                        activeIcon: ImageIcon(
-                          AssetImage(AppAssets.browseIcn),
-                          color: ColorPallete.yellowColor,
-                        ),
-                        label: "Browse"
+                      icon: ImageIcon(
+                        AssetImage(AppAssets.browseIcn),
+                        color: ColorPallete.whiteColor,
+                      ),
+                      activeIcon: ImageIcon(
+                        AssetImage(AppAssets.browseIcn),
+                        color: ColorPallete.yellowColor,
+                      ),
+                      label: "Browse",
                     ),
                     BottomNavigationBarItem(
-                        icon: ImageIcon(
-                          AssetImage(AppAssets.profileIcn),
-                          color: ColorPallete.whiteColor,
-                        ),
-                        activeIcon: ImageIcon(
-                          AssetImage(AppAssets.profileIcn),
-                          color: ColorPallete.yellowColor,
-                        ),
-                        label: "Profile"
+                      icon: ImageIcon(
+                        AssetImage(AppAssets.profileIcn),
+                        color: ColorPallete.whiteColor,
+                      ),
+                      activeIcon: ImageIcon(
+                        AssetImage(AppAssets.profileIcn),
+                        color: ColorPallete.yellowColor,
+                      ),
+                      label: "Profile",
                     ),
                   ],
                 ),

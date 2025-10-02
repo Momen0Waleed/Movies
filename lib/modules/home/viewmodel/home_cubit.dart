@@ -1,6 +1,5 @@
-import 'package:bloc/bloc.dart';
 import 'package:flutter/cupertino.dart';
-import 'package:meta/meta.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:movies_app/modules/home/model/movie_data_model.dart';
 import 'package:movies_app/modules/home/view/sub_modules/browse_view.dart';
 import 'package:movies_app/modules/home/view/sub_modules/home_view.dart';
