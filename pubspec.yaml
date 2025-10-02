@@ -43,6 +43,17 @@ dependencies:
   http: ^1.5.0
   cached_network_image: ^3.4.1
 
+  auto_size_text:
+  flutter_svg:
+  flutter_native_splash:
+  smooth_page_indicator:
+  dartz: ^0.10.1
+  dio: ^5.9.0
+  bloc: ^9.0.0
+  flutter_bloc: ^9.1.1
+  get_it: ^7.7.0
+  bot_toast: ^4.1.3
+
 
 
 dev_dependencies:
