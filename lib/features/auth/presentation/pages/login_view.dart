@@ -43,6 +43,7 @@ class _LoginViewState extends State<LoginView> {
                 context, PageRoutesName.layout, (route) => false);
           } else if (state is AuthError) {
             EasyLoading.dismiss();
+            print("\n the Sign In With Google Error : ${state.errorMessage}");
             SnackbarService.showErrorNotification(state.errorMessage);
           }
         },
@@ -211,8 +212,7 @@ class _LoginViewState extends State<LoginView> {
                               ],
                             ),
                             buttonAction: () async {
-                              Navigator.of(context)
-                                  .pushNamed(PageRoutesName.updateProfile);
+                              context.read<AuthBloc>().add(SignInWithGoogleEvent());
                             },
                           ),
                         ],
